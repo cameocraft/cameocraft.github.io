@@ -8,7 +8,9 @@
     ['assets/design.png', 'Six colourful stickers in the design workspace with a smiling daisy selected.'],
     ['assets/trace.png', 'Six red cut paths surround the stickers on the cutting mat. Cut padding is set to 3 mm.'],
     ['assets/lettering.png', 'The words Lunar Club follow a 120-degree arc above a crescent moon and stars.'],
-    ['assets/colour.png', 'Red outlines mark just the four teal flowers on a sheet of sixteen vinyl shapes.']
+    ['assets/colour.png', 'Red outlines mark just the four teal flowers on a sheet of sixteen vinyl shapes.'],
+    ['assets/orbit.png', 'Orbit in the Falcon A1 laser preview. A dithered blue planet and stars sit inside a red circular cut path.'],
+    ['assets/alpine.png', 'Alpine’s blue mountain scene and red cut paths beside the G-code review, with direct microSD output selected.']
   ];
   const slides = buttons.map((button, index) => ({
     image: screens[index][0], alt: screens[index][1],
@@ -44,24 +46,40 @@
   const project = find('#project');
   const screen = find('.screen');
   const choices = [...preview.querySelectorAll('.view button')];
-  // The two Sunny Days captures also occupy positions 1 and 2 in the full tour.
-  const views = { design: 1, trace: 2 };
+  const views = {
+    design: { slide: 1, description: 'the Sunny Days design' },
+    trace: { slide: 2, description: 'the six Sunny Days cut paths' },
+    laser: { slide: 5, description: 'the Orbit laser engraving preview' }
+  };
+  const intro = preview.querySelector('p');
+  const stickerIntro = intro.textContent;
   let current = 'design';
   function setPreview(mode) {
     current = mode;
-    const { image, alt } = slides[views[mode]];
+    const { slide, description } = views[mode];
+    const { image, alt } = slides[slide];
+    find('#headline span').textContent = mode === 'laser' ? 'Try laser' : 'From sketch to';
+    find('#headline em').textContent = mode === 'laser' ? 'engraving' : 'sticker';
+    intro.textContent = mode === 'laser'
+      ? 'Explore Orbit in the experimental Creality Falcon A1 workspace. Save G-code for microSD or simulate a USB job.'
+      : stickerIntro;
     preview.dataset.mode = mode;
     project.src = image;
     project.alt = alt;
     screen.href = image;
-    screen.setAttribute('aria-label', mode === 'design' ?
-      'Enlarge the Sunny Days design' : 'Enlarge the six Sunny Days cut paths');
+    screen.setAttribute('aria-label', 'Enlarge ' + description);
     for (const choice of choices) {
       choice.setAttribute('aria-pressed', String(choice.dataset.preview === mode));
     }
   }
+  function stepPreview(direction) {
+    const index = choices.findIndex(choice => choice.dataset.preview === current);
+    const next = choices[(index + direction + choices.length) % choices.length];
+    setPreview(next.dataset.preview);
+    return next;
+  }
   function expandPreview() {
-    show(views[current]);
+    show(views[current].slide);
     viewer.showModal();
   }
   for (const button of preview.querySelectorAll('[data-preview]')) {
@@ -74,12 +92,12 @@
     if (e.altKey || e.ctrlKey || e.metaKey) return;
     if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
     e.preventDefault();
-    setPreview(current === 'design' ? 'trace' : 'design');
-    choices.find(choice => choice.dataset.preview === current).focus();
+    stepPreview(e.key === 'ArrowRight' ? 1 : -1).focus();
   });
   find('.view').hidden = false;
   find('.stickers').removeAttribute('inert');
-  setPreview('design');
+  const requested = new URLSearchParams(location.search).get('preview');
+  setPreview(choices.some(choice => choice.dataset.preview === requested) ? requested : 'design');
 
   for (const button of document.querySelectorAll('[data-dir]')) {
     button.addEventListener('click', () => show(active + Number(button.dataset.dir)));
@@ -105,7 +123,7 @@
       const dy = e.changedTouches[0].clientY - start.clientY;
       if (Math.abs(dx) > 44 && Math.abs(dx) > 1.75 * Math.abs(dy)) {
         if (e.cancelable) e.preventDefault();
-        if (el === project) setPreview(current === 'design' ? 'trace' : 'design');
+        if (el === project) stepPreview(dx < 0 ? 1 : -1);
         else show(active + (dx < 0 ? 1 : -1));
       }
       start = null;

@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Cameo Craft — Free design and cutting software for CAMEO 5 Alpha</title>
-  <meta name="description" content="Download Cameo Craft for Windows, macOS and Linux. Design stickers, import SVGs and preview cuts offline for the Silhouette CAMEO 5 Alpha.">
+  <title>Cameo Craft — Free design software for Silhouette CAMEO and Falcon A1</title>
+  <meta name="description" content="Design stickers for Silhouette CAMEO cutters and preview Creality Falcon A1 laser jobs offline. Download Cameo Craft free for Windows, macOS and Linux.">
   <meta name="theme-color" content="#c5e8ff" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#192440" media="(prefers-color-scheme: dark)">
   <meta property="og:title" content="Cameo Craft — From sketch to sticker">
-  <meta property="og:description" content="Get the free desktop app for Windows, macOS or Linux. Preview designs, compare features and download sample projects.">
+  <meta property="og:description" content="Try sticker cutting and experimental Falcon A1 laser engraving with free sample projects for Windows, macOS and Linux.">
   <meta property="og:image" content="https://cameocraft.github.io/assets/design.png">
   <meta property="og:image:alt" content="Six colourful stickers arranged on a sheet in the Cameo Craft desktop app.">
   <meta property="og:type" content="website">
@@ -17,8 +17,8 @@
   <link rel="icon" type="image/png" href="assets/crab.png">
   <link rel="preload" as="font" type="font/woff2" href="assets/fredoka-latin.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="assets/figtree-latin.woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=0.3.0">
-  <script src="gallery.js?v=sticker" defer></script>
+  <link rel="stylesheet" href="style.css?v=0.4.0">
+  <script src="gallery.js?v=0.4.0" defer></script>
   <script src="plotter.js" defer></script>
 </head>
 <body id="top">
@@ -45,6 +45,7 @@
     </defs>
 
     <symbol id="design" viewBox="0 0 24 24"><path d="M4 21l1-5L17 4a3 3 0 0 1 4 4L9 20zM14 7l4 4M5 16l4 4"/></symbol>
+    <symbol id="laser-head" viewBox="0 0 24 24"><path d="M7 3h10v5l-3 3h-4L7 8ZM7 7h10m-5 4v6m-5 0-2-2m12 2 2-2M3 21h18"/></symbol>
     <symbol id="scissors" viewBox="0 0 24 24"><circle cx="5.5" cy="5.5" r="3.5"/><circle cx="5.5" cy="18.5" r="3.5"/><path d="M8 8l13 13M8 16 21 3"/></symbol>
   </svg>
   <header>
@@ -55,11 +56,12 @@
   <main id="main">
     <div class="backing">
       <section class="sheet" aria-labelledby="headline" id="preview">
-        <h1 id="headline">From sketch to <em>sticker</em></h1>
-        <p>Cameo Craft is free, open-source software for the Silhouette CAMEO&nbsp;5&nbsp;Alpha. Lay out your stickers and preview every cut.</p>
+        <h1 id="headline"><span>From sketch to</span> <em>sticker</em></h1>
+        <p>Design stickers for your Silhouette CAMEO or preview a Creality Falcon&nbsp;A1 engraving. Cameo Craft is free and open source.</p>
         <div class="view" hidden role="group" aria-label="Choose a screenshot">
           <button type="button" aria-controls="project" aria-pressed="true" data-preview="design"><svg class="icon" aria-hidden="true"><use href="#design"/></svg>Design</button>
           <button type="button" aria-controls="project" aria-pressed="false" data-preview="trace"><svg class="icon" aria-hidden="true"><use href="#scissors"/></svg>Cut preview</button>
+          <button type="button" aria-controls="project" aria-pressed="false" data-preview="laser"><svg class="icon" aria-hidden="true"><use href="#laser-head"/></svg>Laser</button>
         </div>
         <a class="screen" aria-haspopup="dialog" data-tour aria-label="Enlarge the Sunny Days design" href="assets/design.png"><img id="project" fetchpriority="high" width="1440" height="956" src="assets/design.png" alt="Six stickers on a Sunny Days sheet in Cameo Craft"></a>
         <div class="stickers" inert>
@@ -77,35 +79,36 @@
       <div class="wrap release">
         <div class="release-intro">
           <h2 id="download-title">Download Cameo Craft</h2>
-          <p><strong>Version 0.3.0</strong></p>
-          <p>Choose your computer and extract the archive. Open <b>Help → Experimental features</b> to see which tools still need testing.</p>
+          <p><strong>Version 0.4.0</strong></p>
+          <p>Extract the archive and open <b>examples/Orbit.cameo</b>. Choose <b>Laser</b> to preview the engraving and save G-code for microSD.</p>
+          <p>Falcon A1 support is experimental. You can practise USB jobs in the simulator. A connected laser allows read-only checks.</p>
         </div>
         <ul class="packages">
           <li>
-            <a class="package" href="https://github.com/heydemoura/cameo-craft/releases/download/v0.3.0/Cameo-Craft-windows-x86_64.zip" aria-label="Download Cameo Craft for Windows x64, ZIP, 27.6 MB">
+            <a class="package" href="https://github.com/heydemoura/cameo-craft/releases/download/v0.4.0/Cameo-Craft-windows-x86_64.zip" aria-label="Download Cameo Craft for Windows x64, ZIP, 27.9 MB">
               <span class="system">Windows <span>x64</span></span>
-              <span class="archive">ZIP · 27.6 MB</span>
+              <span class="archive">ZIP · 27.9 MB</span>
               <svg class="icon" aria-hidden="true"><use href="#down"/></svg>
             </a>
           </li>
           <li>
-            <a class="package" href="https://github.com/heydemoura/cameo-craft/releases/download/v0.3.0/Cameo-Craft-macos-arm64.zip" aria-label="Download Cameo Craft for macOS Apple silicon, ZIP, 29.5 MB">
+            <a class="package" href="https://github.com/heydemoura/cameo-craft/releases/download/v0.4.0/Cameo-Craft-macos-arm64.zip" aria-label="Download Cameo Craft for macOS Apple silicon, ZIP, 29.9 MB">
               <span class="system">macOS <span>Apple silicon</span></span>
-              <span class="archive">ZIP · 29.5 MB</span>
+              <span class="archive">ZIP · 29.9 MB</span>
               <svg class="icon" aria-hidden="true"><use href="#down"/></svg>
             </a>
           </li>
           <li>
-            <a class="package" href="https://github.com/heydemoura/cameo-craft/releases/download/v0.3.0/Cameo-Craft-macos-x86_64.zip" aria-label="Download Cameo Craft for macOS Intel, ZIP, 31.7 MB">
+            <a class="package" href="https://github.com/heydemoura/cameo-craft/releases/download/v0.4.0/Cameo-Craft-macos-x86_64.zip" aria-label="Download Cameo Craft for macOS Intel, ZIP, 32.0 MB">
               <span class="system">macOS <span>Intel</span></span>
-              <span class="archive">ZIP · 31.7 MB</span>
+              <span class="archive">ZIP · 32.0 MB</span>
               <svg class="icon" aria-hidden="true"><use href="#down"/></svg>
             </a>
           </li>
           <li>
-            <a class="package" href="https://github.com/heydemoura/cameo-craft/releases/download/v0.3.0/Cameo-Craft-linux-x86_64.tar.gz" aria-label="Download Cameo Craft for Linux x64, TAR.GZ, 36.7 MB">
+            <a class="package" href="https://github.com/heydemoura/cameo-craft/releases/download/v0.4.0/Cameo-Craft-linux-x86_64.tar.gz" aria-label="Download Cameo Craft for Linux x64, TAR.GZ, 37.1 MB">
               <span class="system">Linux <span>x64</span></span>
-              <span class="archive">TAR.GZ · 36.7 MB</span>
+              <span class="archive">TAR.GZ · 37.1 MB</span>
               <svg class="icon" aria-hidden="true"><use href="#down"/></svg>
             </a>
           </li>
@@ -113,9 +116,9 @@
         <div class="release-info">
           <p>Windows may warn you about the unsigned app. The Mac apps aren’t notarized and macOS may block them. The Linux build uses Ubuntu 24.04.</p>
           <div class="release-links">
-            <a href="https://github.com/heydemoura/cameo-craft/releases/tag/v0.3.0">Release notes</a>
-            <a href="https://github.com/heydemoura/cameo-craft/releases/download/v0.3.0/SHA256SUMS.txt">SHA-256 checksums</a>
-            <a href="https://github.com/heydemoura/cameo-craft/tree/v0.3.0">Source code</a>
+            <a href="https://github.com/heydemoura/cameo-craft/releases/tag/v0.4.0">Release notes</a>
+            <a href="https://github.com/heydemoura/cameo-craft/releases/download/v0.4.0/SHA256SUMS.txt">SHA-256 checksums</a>
+            <a href="https://github.com/heydemoura/cameo-craft/tree/v0.4.0">Source code</a>
             <a href="https://github.com/heydemoura/cameo-craft/releases/tag/v0.2.0">Notarized Mac builds (0.2.0)</a>
           </div>
         </div>
@@ -157,7 +160,7 @@
               <button type="button" data-dir="1" aria-label="Next screenshot"><svg class="icon" aria-hidden="true"><use href="#right"/></svg></button>
             </div>
             <p class="tour-caption"></p>
-            <noscript><p><a href="assets/design.png">Sticker layout</a> · <a href="assets/trace.png">Trace a sheet</a> · <a href="assets/lettering.png">Curve text</a> · <a href="assets/colour.png">Cut by colour</a></p></noscript>
+            <noscript><p><a href="assets/design.png">Sticker layout</a> · <a href="assets/trace.png">Trace a sheet</a> · <a href="assets/lettering.png">Curve text</a> · <a href="assets/colour.png">Cut by colour</a> · <a href="assets/orbit.png">Laser engraving</a> · <a href="assets/alpine.png">Save G-code</a></p></noscript>
 
         </div>
         <div class="selectors" hidden>
@@ -180,6 +183,14 @@
           <button class="tool" type="button" aria-pressed="false" data-slide="4" aria-controls="shot">
             <svg class="icon" aria-hidden="true"><use href="#colours"/></svg><span class="tool-title">Cut by colour</span><svg class="icon indicator" aria-hidden="true"><use href="#right"/></svg>
             <span class="tool-text">Cut one vinyl colour at a time. Only the four teal flowers have red cut lines on this pass.</span>
+          </button>
+          <button class="tool" type="button" aria-pressed="false" data-slide="5" aria-controls="shot">
+            <svg class="icon" aria-hidden="true"><use href="#laser-head"/></svg><span class="tool-title">Laser engraving</span><svg class="icon indicator" aria-hidden="true"><use href="#right"/></svg>
+            <span class="tool-text">Preview Orbit on the Falcon A1 bed. Blue dots shade the planet. The stars use a solid fill and red circles mark the cuts.</span>
+          </button>
+          <button class="tool" type="button" aria-pressed="false" data-slide="6" aria-controls="shot">
+            <svg class="icon" aria-hidden="true"><use href="#down"/></svg><span class="tool-title">Save G-code</span><svg class="icon indicator" aria-hidden="true"><use href="#right"/></svg>
+            <span class="tool-text">Review Alpine’s score lines and cuts in order. Save the G-code to your computer or a dedicated microSD card.</span>
           </button>
         </div>
       </div>
@@ -423,7 +434,8 @@
         <div class="sample-copy">
           <h2>Free sample files</h2>
           <span class="decal sun" aria-hidden="true"><img loading="lazy" alt="" src="assets/sticker-sunshine.svg" width="200" height="200"></span>
-          <p>Print six Sunny Days stickers or open the monarch project in Cameo Craft to try tracing and cut padding.</p>
+          <p>Print six Sunny Days stickers or trace the monarch’s wings. For laser previews, open Orbit or Alpine in Cameo Craft 0.4.0. The example settings are placeholders.</p>
+          <a class="laser-samples" href="assets/falcon-a1.zip" download="Falcon-A1.zip"><svg class="icon" aria-hidden="true"><use href="#down"/></svg>Orbit and Alpine projects (ZIP)</a>
         </div>
         <a class="download" aria-label="Download Sunny Days stickers as a PNG" href="assets/sunny-days.png" download="Sunny Days.png">
           <span class="print-sheet"><img src="assets/sticker-preview.png" width="660" height="467" loading="lazy" alt=""></span>
@@ -450,8 +462,18 @@
           <p>The CAMEO 5 Alpha connects over Bluetooth Low Energy and uses the AutoBlade in holder 1. CAMEO 2 support over USB is experimental. Pen output remains disabled.</p>
         </details>
         <details>
+          <summary>Can I use a Creality Falcon A1?<svg class="icon" aria-hidden="true"><use href="#plus"/></svg></summary>
+          <p>Support for the Falcon A1 10 W is experimental. Preview cuts and engravings, export G-code for a dedicated FAT32 microSD card or practise a job in the USB simulator.</p>
+          <p>Over USB, the app can read diagnostics from a real A1. It can’t move the head or fire the laser. Playback from microSD still needs testing on the machine.</p>
+          <a href="https://github.com/heydemoura/cameo-craft/blob/v0.4.0/LASER.md">Read the Falcon A1 guide<svg class="icon" aria-hidden="true"><use href="#right"/></svg></a>
+        </details>
+        <details>
+          <summary>Can older versions open laser projects?<svg class="icon" aria-hidden="true"><use href="#plus"/></svg></summary>
+          <p>Laser operations require the new .cameo format (v7). Keep a separate copy of your design before adding laser operations if you use an older version of Cameo Craft.</p>
+        </details>
+        <details>
           <summary>Can I design offline?<svg class="icon" aria-hidden="true"><use href="#plus"/></svg></summary>
-          <p>Yes. Draw, trace artwork, save editable .cameo projects and check cut paths offline. You only need to connect the cutter to scan registration marks or run the cut.</p>
+          <p>Yes. Draw, trace artwork, save editable .cameo projects, check cut paths and export G-code offline. Connect your Silhouette cutter to scan registration marks or run a cut.</p>
         </details>
         <details>
           <summary>What happens to my SVG or PDF?<svg class="icon" aria-hidden="true"><use href="#plus"/></svg></summary>
@@ -467,7 +489,7 @@
   <footer>
     <div class="wrap bottom">
       <a class="logo" href="#top"><img src="assets/crab.png" alt="" width="36" height="36">Cameo Craft</a>
-      <p>Made by Heyde Moura. Independent of Silhouette America.</p>
+      <p>Made by Heyde Moura. Independent of Silhouette America and Creality.</p>
       <a class="link" href="https://github.com/heydemoura/cameo-craft">GitHub</a>
       <a class="link" href="https://github.com/heydemoura/cameo-craft/blob/main/LICENSE">GPL-3.0+</a>
       <a class="link" href="#downloads">Downloads<svg class="icon up" aria-hidden="true"><use href="#right"/></svg></a>
