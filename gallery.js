@@ -5,12 +5,12 @@
   const buttons = Array.from(document.querySelectorAll('.tool'));
   const screens = [
     [shot.getAttribute('src'), shot.alt],
-    ['assets/design.png?v=0.4.1', 'Six colourful stickers in the design workspace with a smiling daisy selected.'],
-    ['assets/trace.png?v=0.4.1', 'Six red cut paths surround the stickers on the cutting mat. Cut offset is set to 3 mm.'],
-    ['assets/lettering.png', 'The words Lunar Club follow a 120-degree arc above a crescent moon and stars.'],
-    ['assets/colour.png', 'Red outlines mark just the four teal flowers on a sheet of sixteen vinyl shapes.'],
-    ['assets/orbit.png', 'Orbit in the Falcon A1 laser preview. A dithered blue planet and stars sit inside a red circular cut path.'],
-    ['assets/alpine.png', 'Alpine’s blue mountain scene and red cut paths beside the G-code review, with direct microSD output selected.']
+    ['assets/design.png?v=0.6.0', 'Six colourful stickers in the design workspace with a smiling daisy selected.'],
+    ['assets/trace.png?v=0.6.0', 'Six red cut paths surround the stickers on the cutting mat. Cut offset is set to 3 mm.'],
+    ['assets/lettering.png?v=0.6.0', 'The words Lunar Club follow a 120-degree arc above a crescent moon and stars.'],
+    ['assets/colour.png?v=0.6.0', 'Red outlines mark just the four teal flowers on a sheet of sixteen vinyl shapes.'],
+    ['assets/orbit.png?v=0.6.0', 'Orbit in the Falcon A1 laser preview. A dithered blue planet and stars sit inside a red circular cut path.'],
+    ['assets/alpine.png?v=0.6.0', 'Alpine’s blue mountain scene and red cut paths beside the G-code review, with direct microSD output selected.']
   ];
   const slides = buttons.map((button, index) => ({
     image: screens[index][0], alt: screens[index][1],
