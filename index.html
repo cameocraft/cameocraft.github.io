@@ -28,6 +28,8 @@
     <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
     <symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></symbol>
     <symbol id="check" viewBox="0 0 24 24"><path stroke-width="2.5" d="m4 12 5 5L20 6"/></symbol>
+    <symbol id="untested" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke-dasharray="3.6 3.47"/></symbol>
+    <symbol id="flask" viewBox="0 0 24 24"><path d="M9 3h6m-5 0v6L4.5 18.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3M7.5 15h9"/></symbol>
     <symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
     <symbol id="layers" viewBox="0 0 24 24"><path d="M2 7 12 2 22 7 12 12ZM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
     <symbol id="play" viewBox="0 0 24 24"><path d="M6 4 20 12 6 20Z" fill="currentColor"/></symbol>
@@ -50,7 +52,7 @@
   </svg>
   <header>
     <a class="logo" href="#top"><img alt="" src="assets/crab.png" width="50" height="50">Cameo Craft</a>
-    <nav aria-label="Main"><a href="#preview">Preview</a><a href="#compare">Compare</a><a href="#stickers">Samples</a><a href="#faq">FAQ</a></nav>
+    <nav aria-label="Main"><a href="#preview">Preview</a><a href="#devices">Devices</a><a href="#compare">Compare</a><a href="#stickers">Samples</a><a href="#faq">FAQ</a></nav>
     <a class="get-app" href="#downloads"><svg class="icon" aria-hidden="true"><use href="#down"/></svg>Download</a>
   </header>
   <main id="main">
@@ -121,6 +123,32 @@
             <a href="https://github.com/heydemoura/cameo-craft/releases/download/v0.7.0/SHA256SUMS.txt">SHA-256 checksums</a>
             <a href="https://github.com/heydemoura/cameo-craft/tree/v0.7.0">Source code</a>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="devices" aria-labelledby="devices-title">
+      <div class="wrap devices">
+        <h2 id="devices-title">Works with your machine?</h2>
+        <div class="status">
+          <div class="status-name"><h3><svg class="icon" aria-hidden="true"><use href="#check"/></svg>Supported</h3><p>Used on a real machine.</p></div>
+          <ul>
+            <li><b>Silhouette CAMEO 5 Alpha</b><span>Bluetooth. Cuts with the AutoBlade.</span></li>
+          </ul>
+        </div>
+        <div class="status">
+          <div class="status-name"><h3><svg class="icon" aria-hidden="true"><use href="#untested"/></svg>Untested</h3><p>Not tried on a real machine.</p></div>
+          <ul>
+            <li><b>Silhouette CAMEO 2</b><span>USB. Set the blade depth by hand.</span></li>
+            <li><b>Silhouette CAMEO 3</b><span>The app doesn’t recognise it over USB yet.</span></li>
+          </ul>
+        </div>
+        <div class="status">
+          <div class="status-name"><h3><svg class="icon" aria-hidden="true"><use href="#flask"/></svg>Experimental</h3><p>Still in development, with limits.</p></div>
+          <ul>
+            <li><b>Creality Falcon lasers</b><span>Made for the Falcon A1 10 W. Saves <span class="whole">G-code</span> for microSD.</span></li>
+            <li><b>Cricut Maker 3</b><span>Bluetooth. Not tried on a real machine yet. Drawing and cutting need a machine key, which isn’t included. <a href="https://github.com/heydemoura/cameo-craft/releases/tag/v0.8.0">Get the 0.8.0 preview</a></span></li>
+          </ul>
         </div>
       </div>
     </section>
@@ -459,7 +487,8 @@
         </details>
         <details>
           <summary>Which cutters does it support?<svg class="icon" aria-hidden="true"><use href="#plus"/></svg></summary>
-          <p>The CAMEO 5 Alpha connects over Bluetooth Low Energy and uses the AutoBlade in holder 1. CAMEO 2 support over USB is experimental. Pen output remains disabled.</p>
+          <p>The CAMEO 5 Alpha connects over Bluetooth Low Energy and uses the AutoBlade in holder 1. The CAMEO 2 connects over USB but hasn’t been tested on a real machine. Pen output is off for both.</p>
+          <a href="#devices">See all devices<svg class="icon up" aria-hidden="true"><use href="#right"/></svg></a>
         </details>
         <details>
           <summary>Can I use a Creality Falcon A1?<svg class="icon" aria-hidden="true"><use href="#plus"/></svg></summary>
