@@ -370,3 +370,6 @@ dialog .controls button,.close{background:var(--lilac)}
 /* Five links share the header with the logo and the button */
 nav a,.get-app{white-space:nowrap}
 @media(min-width:44rem) and (max-width:56rem){nav{gap:.55rem;font-size:.95rem}}
+
+/* The web app, under the headline */
+.open-app{display:flex;width:fit-content;margin:0 auto 2rem;background:var(--action);font-size:1.08rem}
